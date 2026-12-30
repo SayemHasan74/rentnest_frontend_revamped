@@ -1,0 +1,8 @@
+/* Tailwind provides the classes used in page.tsx, such as text-5xl. */
+@import "tailwindcss";
+
+/* These colors apply to the body that layout.tsx creates for every page. */
+body {
+  background-color: #f4f3ee;
+  color: #17201b;
+}
