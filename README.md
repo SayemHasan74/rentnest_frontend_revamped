@@ -45,3 +45,34 @@ under src/app. The page.tsx directly inside src/app handles the root URL.
 
 **Why have a layout?** It wraps the page. In Part 2 we can add navigation once
 in the layout and share it across pages.
+
+## Part 2 · One layout, three pages
+
+Open [layout.tsx](src/app/layout.tsx). Read the three pieces in screen order.
+The navbar and footer stay in place. Only `children` changes when you choose
+Home, About or Help. For example, `href="/help"` opens [help/page.tsx](src/app/help/page.tsx).
+
+### Trace one click
+
+Narrow the browser window until you see Menu. In [Navbar.tsx](src/components/Navbar.tsx),
+follow these steps.
+
+1. **Before the click**, `useState(false)` starts the menu closed. React remembers
+   the value in `isOpen` between renders.
+2. **Click Menu.** The button's `onClick={toggleMenu}` tells React which function
+   to call. There are no parentheses because we want React to wait for the click.
+3. **Find the action.** `setIsOpen(!isOpen)` asks React to change false to true,
+   or true to false. The `!` works like Python's `not`.
+4. **Watch the result.** React runs Navbar again. When `isOpen` is true,
+   `mobileDisplay` becomes `"flex"` and the links appear. Choose Help.
+   The link opens /help and `closeMenu` sets the menu back to false.
+
+On larger screens, Tailwind's `sm:flex` keeps links visible and `sm:hidden`
+hides the button. Try resizing the window to see this change.
+
+### Viva practice
+
+**Why does only Navbar need "use client"?** Its button responds to clicks and
+remembers a value. The footer only displays ordinary links.
+
+**Why put the navbar in the layout?** One edit updates the navigation on all three pages.
